@@ -1,26 +1,13 @@
 # Portfolio risk in Python
 
-I like starting with one awkward number and working backwards. Why is a fund £1,000 short? Why did a hedge lose money in a month when the stocks also fell?
+[Fund reconciliation](https://github.com/OllieSunn/fund_reconciliation) is a good place to start. Run [workbook_demo.py](https://github.com/OllieSunn/fund_reconciliation/blob/main/workbook_demo.py) and open the workbook it creates. The total looks fine. Two funds are out by £1,000 each.
 
-### [Following a valuation through two funds](https://github.com/OllieSunn/fund_reconciliation)
+The part I wanted to get right was keeping the Excel cell references as the code worked through each fund. You can follow a holding from [the worksheet](https://github.com/OllieSunn/fund_reconciliation/blob/main/excel_reader.py) through [the ownership calculation](https://github.com/OllieSunn/fund_reconciliation/blob/main/look_through.py) to [the tests](https://github.com/OllieSunn/fund_reconciliation/blob/main/test_workbook.py).
 
-The same £100,000 portfolio passes a check on the total and fails two checks underneath. In the Excel example, two 50% stakes mean that only a quarter of the underlying holding belongs to the investor.
+## Two more examples
 
-[Read the Excel parser](https://github.com/OllieSunn/fund_reconciliation/blob/main/excel_reader.py) · [Follow the recursion](https://github.com/OllieSunn/fund_reconciliation/blob/main/look_through.py) · [Try the edge cases](https://github.com/OllieSunn/fund_reconciliation/blob/main/test_workbook.py)
-
-### [A hedge that added to the loss](https://github.com/OllieSunn/portfolio_risk_lab)
-
-The key detail is which returns were available when the position was set. I use the previous 60 months to estimate beta, then calculate the next month’s P&L.
-
-[Rolling beta and P&L](https://github.com/OllieSunn/portfolio_risk_lab/blob/main/hedge/model.py) · [Test for look-ahead](https://github.com/OllieSunn/portfolio_risk_lab/blob/main/hedge/test_run.py) · [Monte Carlo example](https://github.com/OllieSunn/portfolio_risk_lab/blob/main/multi_asset/risk.py)
-
-### [A 10% volatility target](https://github.com/OllieSunn/spy_volatility_targeting)
-
-What happens between observing a shock and trading on it? The example separates the signal, the weight held and the cost of changing it.
-
-[Position sizing](https://github.com/OllieSunn/spy_volatility_targeting/blob/main/strategy.py) · [Check the lag and costs](https://github.com/OllieSunn/spy_volatility_targeting/blob/main/test_run.py)
-
-### One result from the monthly study
+- [Equity hedging](https://github.com/OllieSunn/portfolio_risk_lab) · I changed one month’s return to check that it affected P&L without changing the hedge set before that month. [See the test](https://github.com/OllieSunn/portfolio_risk_lab/blob/main/hedge/test_run.py).
+- [Volatility targeting](https://github.com/OllieSunn/spy_volatility_targeting) · A 20% fall goes into the [test series](https://github.com/OllieSunn/spy_volatility_targeting/blob/main/test_run.py). The [position](https://github.com/OllieSunn/spy_volatility_targeting/blob/main/strategy.py) can only change once the signal is available.
 
 ![January 1996 return contributions](hedge.png)
 
